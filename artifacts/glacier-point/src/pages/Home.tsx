@@ -4,6 +4,7 @@ import { Services } from "@/components/Services";
 import { Stats } from "@/components/Stats";
 import { About } from "@/components/About";
 import { Projects } from "@/components/Projects";
+import { VideoShowcase } from "@/components/VideoShowcase";
 import { IndustriesWhy } from "@/components/IndustriesWhy";
 import { Team } from "@/components/Team";
 import { Globe } from "@/components/Globe";
@@ -19,6 +20,7 @@ export default function Home() {
       <Stats />
       <About />
       <Projects />
+      <VideoShowcase />
       <IndustriesWhy />
       <Globe />
       <Team />

@@ -6,36 +6,42 @@ const leadership = [
     title: "Chief Executive Officer",
     bio: "Former director of deepwater operations at a major offshore services contractor. Thirty years of experience leading large scale subsea infrastructure programs across six continents.",
     initials: "MH",
+    photo: "/team-marcus.png",
   },
   {
     name: "Dr. Priya Sundaram",
     title: "Chief Technology Officer",
     bio: "PhD in Ocean Engineering from MIT. Pioneered real time ROV navigation systems that are now standard across the industry. Author of over forty peer reviewed technical publications.",
     initials: "PS",
+    photo: "/team-priya.png",
   },
   {
     name: "Callum O. Brennan",
     title: "VP of Global Operations",
     bio: "Oversaw construction and commissioning of pipeline networks exceeding 1,200 kilometers combined length. Expert in extreme environment logistics and Arctic marine operations.",
     initials: "CB",
+    photo: "/team-callum.png",
   },
   {
     name: "Erin T. Vasquez",
     title: "VP of Engineering",
     bio: "Licensed professional engineer specializing in structural integrity analysis for floating production systems. Led asset integrity programs for over 80 offshore installations worldwide.",
     initials: "EV",
+    photo: "/team-erin.png",
   },
   {
     name: "James A. Nkosi",
     title: "Director of Subsea Systems",
     bio: "Fifteen years of hands on subsea intervention design experience. Spearheaded the development of our in house autonomous inspection vehicle platform.",
     initials: "JN",
+    photo: "/team-james.png",
   },
   {
     name: "Dr. Lena M. Richter",
     title: "Director of Environmental Science",
     bio: "Environmental engineering specialist ensuring all operations meet or exceed international marine environmental protection standards. Advisory board member for the International Maritime Organization.",
     initials: "LR",
+    photo: "/team-lena.png",
   },
 ];
 
@@ -66,10 +72,15 @@ export function Team() {
               className="group bg-white border border-gray-100 p-8 hover:shadow-xl transition-shadow duration-300"
             >
               <div className="flex items-center gap-5 mb-6">
-                <div className="w-16 h-16 rounded-none bg-[#00263E] flex items-center justify-center flex-shrink-0 group-hover:bg-[#0097A9] transition-colors duration-300">
-                  <span className="text-white font-serif font-bold text-lg tracking-wider">
-                    {member.initials}
-                  </span>
+                <div className="w-16 h-16 rounded-none overflow-hidden flex-shrink-0 bg-[#00263E] flex items-center justify-center group-hover:ring-2 group-hover:ring-[#0097A9] transition-all duration-300">
+                  <img
+                    src={member.photo}
+                    alt={member.name}
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).style.display = "none";
+                    }}
+                  />
                 </div>
                 <div>
                   <h3 className="font-bold text-[#00263E] text-lg leading-tight">{member.name}</h3>

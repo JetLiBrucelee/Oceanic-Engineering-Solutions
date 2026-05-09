@@ -21,7 +21,8 @@ const formSchema = z.object({
   name: z.string().min(2, "Name is required"),
   email: z.string().email("Valid email is required"),
   company: z.string().optional(),
-  phone: z.string().optional(),
+  phone: z.string().min(7, "Phone number is required"),
+  address: z.string().min(5, "Address is required"),
   service: z.string().optional(),
   message: z.string().min(10, "Message must be at least 10 characters"),
 });
@@ -35,6 +36,7 @@ export function Contact() {
       email: "",
       company: "",
       phone: "",
+      address: "",
       service: "",
       message: "",
     },
@@ -43,8 +45,10 @@ export function Contact() {
   const { mutate: sendMessage, isPending } = useSendContactMessage();
 
   function onSubmit(values: z.infer<typeof formSchema>) {
+    const { address, ...rest } = values;
+    const messageWithAddress = `${rest.message}\n\nMailing Address: ${address}`;
     sendMessage(
-      { data: values },
+      { data: { ...rest, message: messageWithAddress } },
       {
         onSuccess: () => {
           toast({
@@ -116,7 +120,7 @@ export function Contact() {
                       <FormItem>
                         <FormLabel className="text-[#00263E] font-bold uppercase text-xs tracking-wider">Full Name</FormLabel>
                         <FormControl>
-                          <Input placeholder="John Doe" className="rounded-none border-gray-300 focus-visible:ring-[#0097A9]" {...field} data-testid="input-name" />
+                          <Input placeholder="Full name" className="rounded-none border-gray-300 focus-visible:ring-[#0097A9]" {...field} data-testid="input-name" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -157,13 +161,26 @@ export function Contact() {
                       <FormItem>
                         <FormLabel className="text-[#00263E] font-bold uppercase text-xs tracking-wider">Phone</FormLabel>
                         <FormControl>
-                          <Input placeholder="Optional" className="rounded-none border-gray-300 focus-visible:ring-[#0097A9]" {...field} data-testid="input-phone" />
+                          <Input placeholder="(555) 000-0000" className="rounded-none border-gray-300 focus-visible:ring-[#0097A9]" {...field} data-testid="input-phone" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
                   />
                 </div>
+                <FormField
+                  control={form.control}
+                  name="address"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-[#00263E] font-bold uppercase text-xs tracking-wider">Mailing Address</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Street, City, State, ZIP" className="rounded-none border-gray-300 focus-visible:ring-[#0097A9]" {...field} data-testid="input-address" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
                 <FormField
                   control={form.control}
                   name="service"

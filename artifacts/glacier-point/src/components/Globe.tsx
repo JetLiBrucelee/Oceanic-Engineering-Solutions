@@ -8,7 +8,6 @@ const PROJECT_LOCATIONS = [
   { name: "Leviathan Array", region: "Gulf of Mexico", lat: 26, lon: -90 },
   { name: "Arctic Shield", region: "Beaufort Sea", lat: 71, lon: -140 },
   { name: "Pacific Meridian", region: "South China Sea", lat: 12, lon: 114 },
-  { name: "West Africa Hub", region: "Niger Delta", lat: 4, lon: 7 },
   { name: "Southeast Asia", region: "Timor Sea", lat: -12, lon: 127 },
 ];
 

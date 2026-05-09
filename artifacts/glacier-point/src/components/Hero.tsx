@@ -1,12 +1,13 @@
 import { useEffect, useState, useRef, Suspense } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { motion, AnimatePresence } from "framer-motion";
-import vessel1 from "@assets/vessel1.jpg";
-import rigRun from "@assets/rig-run.webp";
-import oceaneeringBanner from "@assets/oceaneering-banner.png";
 import * as THREE from "three";
 
-const images = [vessel1, rigRun, oceaneeringBanner];
+const images = [
+  "/offshore-rig-supply.jpg",
+  "/deep-water.jpg",
+  "/dn-offshore.webp",
+];
 
 function detectWebGL(): boolean {
   try {

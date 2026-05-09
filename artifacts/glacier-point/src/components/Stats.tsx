@@ -62,9 +62,9 @@ export function Stats() {
       </motion.div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-12 text-center md:text-left">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 text-center md:text-left">
           {stats.map((stat, i) => (
-            <div key={i} className="flex flex-col items-center md:items-start">
+            <div key={i} className="flex flex-col items-center md:items-start border border-[#0097A9]/10 sm:border-0 py-8 sm:py-0">
               <Counter end={stat.value} suffix={stat.suffix} />
               <div className="text-[#0097A9] font-bold tracking-widest uppercase text-sm">
                 {stat.label}

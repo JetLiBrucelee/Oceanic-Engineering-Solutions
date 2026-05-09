@@ -52,8 +52,9 @@ export function Navbar() {
             <circle cx="50" cy="50" r="10" stroke="#0097A9" strokeWidth="4"/>
             <circle cx="50" cy="50" r="2" fill="#0097A9"/>
           </svg>
-          <span className="text-white font-serif font-bold text-xl tracking-tight hidden sm:block">
-            GLACIER POINT<br/>ENGINEERING
+          <span className="font-serif font-bold text-xl tracking-tight hidden sm:block leading-tight">
+            <span className="text-white">GLACIER </span><span className="text-[#8B5CF6]">POINT</span><br/>
+            <span className="text-amber-400">ENGINEERING</span>
           </span>
         </a>
 

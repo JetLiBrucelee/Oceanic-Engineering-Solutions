@@ -1,0 +1,38 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "8-eURIVRbjEASOZd_pO5Y"
+uri = "file://artifacts/glacier-point/public/team-marcus.png"
+type = "image"
+title = "marcus ceo headshot"
+
+[[generated]]
+id = "KnGgAtDkeo7e3e0KWqTLl"
+uri = "file://artifacts/glacier-point/public/team-priya.png"
+type = "image"
+title = "priya cto headshot"
+
+[[generated]]
+id = "gY_KrBJTbb2mnR7_9qrC6"
+uri = "file://artifacts/glacier-point/public/team-callum.png"
+type = "image"
+title = "callum vp headshot"
+
+[[generated]]
+id = "6XcMvm22uPm8TrzvCdtj5"
+uri = "file://artifacts/glacier-point/public/team-erin.png"
+type = "image"
+title = "erin vp engineering headshot"
+
+[[generated]]
+id = "zAoxuOqGgfMfJP19CUlkb"
+uri = "file://artifacts/glacier-point/public/team-james.png"
+type = "image"
+title = "james director headshot"
+
+[[generated]]
+id = "NSdWtz3hrumk1ImpqZ-o8"
+uri = "file://artifacts/glacier-point/public/team-lena.png"
+type = "image"
+title = "lena director headshot"
