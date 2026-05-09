@@ -6,10 +6,10 @@ export function Footer() {
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3 mb-6">
               <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M50 10L90 80H10L50 10Z" fill="#0097A9" fillOpacity="0.8"/>
+                <path d="M50 10L90 80H10L50 10Z" fill="#8B5CF6" fillOpacity="0.85"/>
                 <path d="M50 30L75 75H25L50 30Z" fill="#00263E"/>
-                <circle cx="50" cy="50" r="10" stroke="#0097A9" strokeWidth="4"/>
-                <circle cx="50" cy="50" r="2" fill="#0097A9"/>
+                <circle cx="50" cy="50" r="10" stroke="#F59E0B" strokeWidth="4"/>
+                <circle cx="50" cy="50" r="2" fill="#F59E0B"/>
               </svg>
               <span className="font-serif font-bold tracking-tight leading-tight">
                 <span className="text-white">GLACIER </span><span className="text-[#8B5CF6]">POINT</span><br/>
