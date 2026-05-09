@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "wouter";
 
 const leadership = [
   {
@@ -104,12 +105,12 @@ export function Team() {
               Over 4,200 engineers, technicians, and specialists operating across 47 countries.
             </h3>
           </div>
-          <a
+          <Link
             href="/careers"
             className="flex-shrink-0 bg-[#0097A9] hover:bg-[#007A8A] text-white px-8 py-4 font-bold tracking-wider uppercase transition-colors whitespace-nowrap"
           >
             Join Our Team
-          </a>
+          </Link>
         </motion.div>
       </div>
     </section>
