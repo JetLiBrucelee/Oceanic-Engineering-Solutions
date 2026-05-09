@@ -36,3 +36,9 @@ id = "NSdWtz3hrumk1ImpqZ-o8"
 uri = "file://artifacts/glacier-point/public/team-lena.png"
 type = "image"
 title = "lena director headshot"
+
+[[generated]]
+id = "2Pwu3HDfijwu312GhUh42"
+uri = "file://artifacts/glacier-point/public/favicon-offshore.png"
+type = "image"
+title = "offshore platform favicon"

@@ -32,7 +32,7 @@ export function VideoShowcase() {
         >
           <div className="absolute inset-0 ring-1 ring-[#0097A9]/30" />
           <iframe
-            src="https://www.youtube.com/embed/TQ4mGltEn9A?rel=0&modestbranding=1&color=white"
+            src="https://www.youtube-nocookie.com/embed/TQ4mGltEn9A?rel=0&modestbranding=1&color=white"
             title="Glacier Point Engineering Operations"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
