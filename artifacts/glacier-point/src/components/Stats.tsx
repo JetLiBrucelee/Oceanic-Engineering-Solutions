@@ -40,10 +40,10 @@ function Counter({ end, suffix }: { end: number; suffix: string }) {
 
   return (
     <div ref={ref} className="flex items-baseline gap-0.5 whitespace-nowrap mb-2">
-      <span className="text-5xl md:text-6xl font-serif font-bold text-white">
+      <span className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-white">
         {count.toLocaleString()}
       </span>
-      <span className="text-4xl md:text-5xl font-serif font-bold text-white">{suffix}</span>
+      <span className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-white">{suffix}</span>
     </div>
   );
 }
@@ -65,9 +65,9 @@ export function Stats() {
       </motion.div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center lg:text-left">
+        <div className="grid grid-cols-4 gap-4 md:gap-12 text-center md:text-left">
           {stats.map((stat, i) => (
-            <div key={i} className="flex flex-col items-center lg:items-start min-w-0 py-6 lg:py-0">
+            <div key={i} className="flex flex-col items-center md:items-start min-w-[4rem] py-4 md:py-0">
               <Counter end={stat.value} suffix={stat.suffix} />
               <div className="text-[#0097A9] font-bold tracking-widest uppercase text-sm mt-1">
                 {stat.label}
