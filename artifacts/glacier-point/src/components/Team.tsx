@@ -30,11 +30,11 @@ const leadership = [
     photo: "/team-erin.png",
   },
   {
-    name: "James A. Nkosi",
+    name: "Daniel R. Harrison",
     title: "Director of Subsea Systems",
-    bio: "Fifteen years of hands on subsea intervention design experience. Spearheaded the development of our in house autonomous inspection vehicle platform.",
-    initials: "JN",
-    photo: "/team-james.png",
+    bio: "Fifteen years of hands on subsea intervention design experience gained across the North Sea and Gulf of Mexico. Spearheaded the development of our in house autonomous inspection vehicle platform and holds patents in ROV guidance technology.",
+    initials: "DH",
+    photo: "/team-daniel.png",
   },
   {
     name: "Dr. Lena M. Richter",
@@ -105,7 +105,7 @@ export function Team() {
             </h3>
           </div>
           <a
-            href="#contact"
+            href="/careers"
             className="flex-shrink-0 bg-[#0097A9] hover:bg-[#007A8A] text-white px-8 py-4 font-bold tracking-wider uppercase transition-colors whitespace-nowrap"
           >
             Join Our Team
