@@ -5,6 +5,7 @@ import { Stats } from "@/components/Stats";
 import { About } from "@/components/About";
 import { Projects } from "@/components/Projects";
 import { IndustriesWhy } from "@/components/IndustriesWhy";
+import { Team } from "@/components/Team";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 
@@ -18,6 +19,7 @@ export default function Home() {
       <About />
       <Projects />
       <IndustriesWhy />
+      <Team />
       <Contact />
       <Footer />
     </main>

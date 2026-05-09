@@ -1,0 +1,109 @@
+import { motion } from "framer-motion";
+
+const leadership = [
+  {
+    name: "Marcus J. Haverford",
+    title: "Chief Executive Officer",
+    bio: "Former director of deepwater operations at a major offshore services contractor. Thirty years of experience leading large scale subsea infrastructure programs across six continents.",
+    initials: "MH",
+  },
+  {
+    name: "Dr. Priya Sundaram",
+    title: "Chief Technology Officer",
+    bio: "PhD in Ocean Engineering from MIT. Pioneered real time ROV navigation systems that are now standard across the industry. Author of over forty peer reviewed technical publications.",
+    initials: "PS",
+  },
+  {
+    name: "Callum O. Brennan",
+    title: "VP of Global Operations",
+    bio: "Oversaw construction and commissioning of pipeline networks exceeding 1,200 kilometers combined length. Expert in extreme environment logistics and Arctic marine operations.",
+    initials: "CB",
+  },
+  {
+    name: "Erin T. Vasquez",
+    title: "VP of Engineering",
+    bio: "Licensed professional engineer specializing in structural integrity analysis for floating production systems. Led asset integrity programs for over 80 offshore installations worldwide.",
+    initials: "EV",
+  },
+  {
+    name: "James A. Nkosi",
+    title: "Director of Subsea Systems",
+    bio: "Fifteen years of hands on subsea intervention design experience. Spearheaded the development of our in house autonomous inspection vehicle platform.",
+    initials: "JN",
+  },
+  {
+    name: "Dr. Lena M. Richter",
+    title: "Director of Environmental Science",
+    bio: "Environmental engineering specialist ensuring all operations meet or exceed international marine environmental protection standards. Advisory board member for the International Maritime Organization.",
+    initials: "LR",
+  },
+];
+
+export function Team() {
+  return (
+    <section id="team" className="py-24 bg-[#F8FAFC]">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="flex flex-col md:flex-row md:justify-between md:items-end mb-16">
+          <div>
+            <h2 className="text-[#00263E] font-serif text-4xl md:text-5xl font-bold tracking-tight mb-4">
+              Leadership Team
+            </h2>
+            <div className="h-1 w-20 bg-[#0097A9]"></div>
+          </div>
+          <p className="text-gray-600 mt-6 md:mt-0 max-w-lg text-lg font-light">
+            Seasoned engineers and operators with decades of combined experience commanding the world's most demanding marine environments.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {leadership.map((member, index) => (
+            <motion.div
+              key={member.name}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.55, delay: index * 0.08 }}
+              className="group bg-white border border-gray-100 p-8 hover:shadow-xl transition-shadow duration-300"
+            >
+              <div className="flex items-center gap-5 mb-6">
+                <div className="w-16 h-16 rounded-none bg-[#00263E] flex items-center justify-center flex-shrink-0 group-hover:bg-[#0097A9] transition-colors duration-300">
+                  <span className="text-white font-serif font-bold text-lg tracking-wider">
+                    {member.initials}
+                  </span>
+                </div>
+                <div>
+                  <h3 className="font-bold text-[#00263E] text-lg leading-tight">{member.name}</h3>
+                  <p className="text-[#0097A9] text-sm font-bold uppercase tracking-wider mt-1">
+                    {member.title}
+                  </p>
+                </div>
+              </div>
+              <p className="text-gray-600 leading-relaxed text-sm">{member.bio}</p>
+            </motion.div>
+          ))}
+        </div>
+
+        <motion.div
+          className="mt-16 bg-[#00263E] p-10 md:p-14 flex flex-col md:flex-row items-center justify-between gap-8"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          <div>
+            <p className="text-[#0097A9] font-bold uppercase tracking-widest text-sm mb-3">Our People</p>
+            <h3 className="text-white font-serif text-3xl font-bold max-w-xl">
+              Over 4,200 engineers, technicians, and specialists operating across 47 countries.
+            </h3>
+          </div>
+          <a
+            href="#contact"
+            className="flex-shrink-0 bg-[#0097A9] hover:bg-[#007A8A] text-white px-8 py-4 font-bold tracking-wider uppercase transition-colors whitespace-nowrap"
+          >
+            Join Our Team
+          </a>
+        </motion.div>
+      </div>
+    </section>
+  );
+}

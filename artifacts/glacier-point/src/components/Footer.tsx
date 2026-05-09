@@ -35,7 +35,7 @@ export function Footer() {
             <h4 className="text-white font-bold uppercase tracking-wider text-sm mb-6">New York Hub</h4>
             <address className="text-gray-400 text-sm not-italic leading-relaxed">
               2 Broadway<br/>
-              New York NY 10004
+              New York, NY 10004
             </address>
           </div>
 
@@ -43,10 +43,10 @@ export function Footer() {
             <h4 className="text-white font-bold uppercase tracking-wider text-sm mb-6">Alaska Hub</h4>
             <address className="text-gray-400 text-sm not-italic leading-relaxed mb-6">
               2121 Peger Rd<br/>
-              Fairbanks AK 99709
+              Fairbanks, AK 99709
             </address>
             <div className="text-gray-400 text-sm space-y-2">
-              <p>P: (774) 564 8357</p>
+              <p>P: (774) 564-8357</p>
               <p>E: support@glacierpointengineering.online</p>
             </div>
           </div>
