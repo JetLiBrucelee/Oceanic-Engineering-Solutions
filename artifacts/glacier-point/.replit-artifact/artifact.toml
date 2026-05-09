@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Glacier Point Engineering"
+version = "1.0.0"
+id = "artifacts/glacier-point"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21268
+
+[services.development]
+run = "pnpm --filter @workspace/glacier-point run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/glacier-point", "run", "build" ]
+publicDir = "artifacts/glacier-point/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21268"
+BASE_PATH = "/"
