@@ -57,7 +57,7 @@ export function Contact() {
           toast({
             variant: "destructive",
             title: "Error",
-            description: error.error || "Failed to send message.",
+            description: error.data?.error ?? error.message ?? "Failed to send message.",
           });
         },
       }
