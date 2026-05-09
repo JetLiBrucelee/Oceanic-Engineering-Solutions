@@ -14,3 +14,22 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Sends a contact form submission via email using Resend
+ * @summary Send contact form message
+ */
+
+export const SendContactMessageBody = zod.object({
+  name: zod.string().min(1),
+  email: zod.string().email(),
+  company: zod.string().nullish(),
+  phone: zod.string().nullish(),
+  service: zod.string().nullish(),
+  message: zod.string().min(1),
+});
+
+export const SendContactMessageResponse = zod.object({
+  success: zod.boolean(),
+  message: zod.string(),
+});

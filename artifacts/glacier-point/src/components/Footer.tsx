@@ -1,0 +1,67 @@
+export function Footer() {
+  return (
+    <footer className="bg-[#040E15] pt-20 pb-10 border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+          <div className="lg:col-span-1">
+            <div className="flex items-center gap-3 mb-6">
+              <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 10L90 80H10L50 10Z" fill="#0097A9" fillOpacity="0.8"/>
+                <path d="M50 30L75 75H25L50 30Z" fill="#00263E"/>
+                <circle cx="50" cy="50" r="10" stroke="#0097A9" strokeWidth="4"/>
+                <circle cx="50" cy="50" r="2" fill="#0097A9"/>
+              </svg>
+              <span className="text-white font-serif font-bold tracking-tight">
+                GLACIER POINT<br/>ENGINEERING
+              </span>
+            </div>
+            <p className="text-gray-400 text-sm leading-relaxed">
+              Commanding extreme environments with precision aerospace engineering.
+            </p>
+          </div>
+          
+          <div>
+            <h4 className="text-white font-bold uppercase tracking-wider text-sm mb-6">Capabilities</h4>
+            <ul className="space-y-3">
+              {["Subsea Engineering", "ROV Operations", "Asset Integrity", "Project Management"].map(item => (
+                <li key={item}>
+                  <a href="#services" className="text-gray-400 hover:text-[#0097A9] text-sm transition-colors">{item}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-white font-bold uppercase tracking-wider text-sm mb-6">New York Hub</h4>
+            <address className="text-gray-400 text-sm not-italic leading-relaxed">
+              2 Broadway<br/>
+              New York NY 10004
+            </address>
+          </div>
+
+          <div>
+            <h4 className="text-white font-bold uppercase tracking-wider text-sm mb-6">Alaska Hub</h4>
+            <address className="text-gray-400 text-sm not-italic leading-relaxed mb-6">
+              2121 Peger Rd<br/>
+              Fairbanks AK 99709
+            </address>
+            <div className="text-gray-400 text-sm space-y-2">
+              <p>P: (774) 564 8357</p>
+              <p>E: support@glacierpointengineering.online</p>
+            </div>
+          </div>
+        </div>
+        
+        <div className="pt-8 border-t border-white/10 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-gray-500 text-xs">
+            © 2025 Glacier Point Engineering. All Rights Reserved.
+          </p>
+          <div className="flex gap-6">
+            <a href="#" className="text-gray-500 hover:text-white text-xs transition-colors">Privacy Policy</a>
+            <a href="#" className="text-gray-500 hover:text-white text-xs transition-colors">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
