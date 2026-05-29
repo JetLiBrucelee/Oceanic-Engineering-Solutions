@@ -54,7 +54,6 @@ export function Footer() {
               Fairbanks, AK 99709
             </address>
             <div className="text-gray-400 text-sm space-y-2">
-              <p>Phone number: (774) 564-8357</p>
               <p>Email: support@glacierpointengineering.online</p>
             </div>
           </div>

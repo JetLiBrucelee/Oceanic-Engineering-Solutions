@@ -38,11 +38,6 @@ export default function ContactPage() {
               <p className="text-gray-400 text-sm">All inquiries receive a substantive response from a technical lead within one business day.</p>
             </div>
             <div>
-              <p className="text-[#0097A9] font-bold uppercase tracking-widest text-xs mb-3">Emergency Line</p>
-              <p className="text-white font-serif text-2xl font-bold mb-2">(774) 564-8357</p>
-              <p className="text-gray-400 text-sm">Our operations desk is staffed 24 hours a day for clients with active projects or emergency requirements.</p>
-            </div>
-            <div>
               <p className="text-[#0097A9] font-bold uppercase tracking-widest text-xs mb-3">General Enquiries</p>
               <p className="text-white font-bold mb-2 break-all">support@glacierpointengineering.online</p>
               <p className="text-gray-400 text-sm">For general business enquiries, partnership proposals, and media requests.</p>

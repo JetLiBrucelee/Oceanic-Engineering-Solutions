@@ -15,13 +15,12 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { MapPin, Phone, Mail } from "lucide-react";
+import { MapPin, Mail } from "lucide-react";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name is required"),
   email: z.string().email("Valid email is required"),
   company: z.string().optional(),
-  phone: z.string().min(7, "Phone number is required"),
   address: z.string().min(5, "Address is required"),
   service: z.string().optional(),
   message: z.string().min(10, "Message must be at least 10 characters"),
@@ -35,7 +34,6 @@ export function Contact() {
       name: "",
       email: "",
       company: "",
-      phone: "",
       address: "",
       service: "",
       message: "",
@@ -99,10 +97,6 @@ export function Contact() {
                 </div>
               </div>
               <div className="flex items-center gap-4">
-                <Phone className="text-[#0097A9] shrink-0" />
-                <p className="text-gray-600 font-medium">(774) 564-8357</p>
-              </div>
-              <div className="flex items-center gap-4">
                 <Mail className="text-[#0097A9] shrink-0" />
                 <p className="text-gray-600 font-medium">support@glacierpointengineering.online</p>
               </div>
@@ -149,19 +143,6 @@ export function Contact() {
                         <FormLabel className="text-[#00263E] font-bold uppercase text-xs tracking-wider">Company</FormLabel>
                         <FormControl>
                           <Input placeholder="Organization" className="rounded-none border-gray-300 focus-visible:ring-[#0097A9]" {...field} data-testid="input-company" />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="phone"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-[#00263E] font-bold uppercase text-xs tracking-wider">Phone</FormLabel>
-                        <FormControl>
-                          <Input placeholder="(555) 000-0000" className="rounded-none border-gray-300 focus-visible:ring-[#0097A9]" {...field} data-testid="input-phone" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
