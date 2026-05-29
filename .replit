@@ -40,13 +40,13 @@ outputType = "console"
 name = "Frontend"
 author = "agent"
 
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "PORT=8081 BASE_PATH=/ pnpm --filter @workspace/glacier-point run dev"
-waitForPort = 8081
-
 [workflows.workflow.metadata]
 outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "PORT=21268 BASE_PATH=/ pnpm --filter @workspace/glacier-point run dev"
+waitForPort = 21268
 
 [agent]
 stack = "PNPM_WORKSPACE"
