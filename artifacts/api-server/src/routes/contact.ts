@@ -3,7 +3,12 @@ import { Resend } from "resend";
 import { SendContactMessageBody } from "@workspace/api-zod";
 
 const router = Router();
-const resend = new Resend(process.env.RESEND_API_KEY);
+
+function getResend() {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) throw new Error("RESEND_API_KEY environment variable is not set.");
+  return new Resend(key);
+}
 
 router.post("/contact", async (req, res) => {
   const parsed = SendContactMessageBody.safeParse(req.body);
@@ -54,7 +59,7 @@ router.post("/contact", async (req, res) => {
   `;
 
   try {
-    const { error } = await resend.emails.send({
+    const { error } = await getResend().emails.send({
       from: "Glacier Point Engineering <onboarding@resend.dev>",
       to: ["support@glacierpointengineering.online"],
       replyTo: email,
