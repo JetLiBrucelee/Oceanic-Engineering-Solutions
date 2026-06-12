@@ -1,0 +1,1 @@
+- [Admin panel architecture](admin-panel.md) — session-based admin auth; settings stored as key/value rows in site_settings; public /api/settings endpoint for frontend.

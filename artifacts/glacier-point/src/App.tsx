@@ -10,12 +10,14 @@ import ProjectsPage from "@/pages/ProjectsPage";
 import IndustriesPage from "@/pages/IndustriesPage";
 import CareersPage from "@/pages/CareersPage";
 import ContactPage from "@/pages/ContactPage";
+import AdminPage from "@/pages/AdminPage";
 
 const queryClient = new QueryClient();
 
 function Router() {
   return (
     <Switch>
+      <Route path="/admin" component={AdminPage} />
       <Route path="/" component={Home} />
       <Route path="/services" component={ServicesPage} />
       <Route path="/about" component={AboutPage} />

@@ -33,3 +33,29 @@ export const SendContactMessageResponse = zod.object({
   success: zod.boolean(),
   message: zod.string(),
 });
+
+/**
+ * Returns editable site settings for public display
+ * @summary Get public site settings
+ */
+export const GetSiteSettingsResponse = zod.object({
+  ceo_name: zod.string(),
+  ceo_image: zod.string().nullish(),
+  address_ny: zod.string(),
+  address_ak: zod.string(),
+  phone: zod.string(),
+});
+
+/**
+ * @summary Request a presigned URL for file upload
+ */
+export const RequestUploadUrlBody = zod.object({
+  name: zod.string(),
+  size: zod.number(),
+  contentType: zod.string(),
+});
+
+export const RequestUploadUrlResponse = zod.object({
+  uploadURL: zod.string(),
+  objectPath: zod.string(),
+});

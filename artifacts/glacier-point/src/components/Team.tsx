@@ -1,52 +1,82 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
+import { useSiteSettings } from "@/hooks/useSiteSettings";
 
-const leadership = [
-  {
-    name: "Marcus J. Haverford",
-    title: "Chief Executive Officer",
-    bio: "Former director of deepwater operations at a major offshore services contractor. Thirty years of experience leading large scale subsea infrastructure programs across six continents.",
-    initials: "MH",
-    photo: "/team-marcus.png",
-  },
+const otherLeadership = [
   {
     name: "Dr. Priya Sundaram",
     title: "Chief Technology Officer",
     bio: "PhD in Ocean Engineering from MIT. Pioneered real time ROV navigation systems that are now standard across the industry. Author of over forty peer reviewed technical publications.",
-    initials: "PS",
     photo: "/team-priya.png",
   },
   {
     name: "Callum O. Brennan",
     title: "VP of Global Operations",
     bio: "Oversaw construction and commissioning of pipeline networks exceeding 1,200 kilometers combined length. Expert in extreme environment logistics and Arctic marine operations.",
-    initials: "CB",
     photo: "/team-callum.png",
   },
   {
     name: "Erin T. Vasquez",
     title: "VP of Engineering",
     bio: "Licensed professional engineer specializing in structural integrity analysis for floating production systems. Led asset integrity programs for over 80 offshore installations worldwide.",
-    initials: "EV",
     photo: "/team-erin.png",
   },
   {
     name: "Daniel R. Harrison",
     title: "Director of Subsea Systems",
     bio: "Fifteen years of hands on subsea intervention design experience gained across the North Sea and Gulf of Mexico. Spearheaded the development of our in house autonomous inspection vehicle platform and holds patents in ROV guidance technology.",
-    initials: "DH",
     photo: "/team-daniel.png",
   },
   {
     name: "Dr. Lena M. Richter",
     title: "Director of Environmental Science",
     bio: "Environmental engineering specialist ensuring all operations meet or exceed international marine environmental protection standards. Advisory board member for the International Maritime Organization.",
-    initials: "LR",
     photo: "/team-lena.png",
   },
 ];
 
+function MemberCard({ name, title, bio, photo, index }: { name: string; title: string; bio: string; photo: string; index: number }) {
+  return (
+    <motion.div
+      key={name}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.55, delay: index * 0.08 }}
+      className="group bg-white border border-gray-100 p-8 hover:shadow-xl transition-shadow duration-300"
+    >
+      <div className="flex items-center gap-5 mb-6">
+        <div className="w-16 h-16 rounded-none overflow-hidden flex-shrink-0 bg-[#00263E] flex items-center justify-center group-hover:ring-2 group-hover:ring-[#0097A9] transition-all duration-300">
+          <img
+            src={photo}
+            alt={name}
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div>
+          <h3 className="font-bold text-[#00263E] text-lg leading-tight">{name}</h3>
+          <p className="text-[#0097A9] text-sm font-bold uppercase tracking-wider mt-1">{title}</p>
+        </div>
+      </div>
+      <p className="text-gray-600 leading-relaxed text-sm">{bio}</p>
+    </motion.div>
+  );
+}
+
 export function Team() {
+  const { ceo_name, ceo_image } = useSiteSettings();
+  const ceoPhoto = ceo_image ? `/api/storage${ceo_image}` : "/team-marcus.png";
+
+  const allMembers = [
+    {
+      name: ceo_name,
+      title: "Chief Executive Officer",
+      bio: "Former director of deepwater operations at a major offshore services contractor. Thirty years of experience leading large scale subsea infrastructure programs across six continents.",
+      photo: ceoPhoto,
+    },
+    ...otherLeadership,
+  ];
+
   return (
     <section id="team" className="py-24 bg-[#F8FAFC]">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
@@ -63,32 +93,8 @@ export function Team() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {leadership.map((member, index) => (
-            <motion.div
-              key={member.name}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.55, delay: index * 0.08 }}
-              className="group bg-white border border-gray-100 p-8 hover:shadow-xl transition-shadow duration-300"
-            >
-              <div className="flex items-center gap-5 mb-6">
-                <div className="w-16 h-16 rounded-none overflow-hidden flex-shrink-0 bg-[#00263E] flex items-center justify-center group-hover:ring-2 group-hover:ring-[#0097A9] transition-all duration-300">
-                  <img
-                    src={member.photo}
-                    alt={member.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div>
-                  <h3 className="font-bold text-[#00263E] text-lg leading-tight">{member.name}</h3>
-                  <p className="text-[#0097A9] text-sm font-bold uppercase tracking-wider mt-1">
-                    {member.title}
-                  </p>
-                </div>
-              </div>
-              <p className="text-gray-600 leading-relaxed text-sm">{member.bio}</p>
-            </motion.div>
+          {allMembers.map((member, index) => (
+            <MemberCard key={member.name} {...member} index={index} />
           ))}
         </div>
 

@@ -31,3 +31,23 @@ export interface ContactResult {
 export interface ErrorResponse {
   error: string;
 }
+
+export interface SiteSettings {
+  ceo_name: string;
+  /** @nullable */
+  ceo_image?: string | null;
+  address_ny: string;
+  address_ak: string;
+  phone: string;
+}
+
+export interface UploadUrlRequest {
+  name: string;
+  size: number;
+  contentType: string;
+}
+
+export interface UploadUrlResponse {
+  uploadURL: string;
+  objectPath: string;
+}

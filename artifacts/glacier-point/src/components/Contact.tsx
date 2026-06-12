@@ -15,7 +15,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { MapPin, Mail } from "lucide-react";
+import { MapPin, Mail, Phone } from "lucide-react";
+import { useSiteSettings } from "@/hooks/useSiteSettings";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -66,6 +67,10 @@ export function Contact() {
     );
   }
 
+  const { address_ny, address_ak, phone } = useSiteSettings();
+  const [ny1, ny2] = address_ny.split("\n");
+  const [ak1, ak2] = address_ak.split("\n");
+
   return (
     <section id="contact" className="py-24 bg-gray-50">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
@@ -86,16 +91,22 @@ export function Contact() {
                 <MapPin className="text-[#0097A9] mt-1 shrink-0" />
                 <div>
                   <h4 className="font-bold text-[#00263E] uppercase tracking-wider text-sm mb-2">Global Headquarters</h4>
-                  <p className="text-gray-600">2 Broadway<br/>New York, NY 10004</p>
+                  <p className="text-gray-600">{ny1}<br/>{ny2}</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
                 <MapPin className="text-[#0097A9] mt-1 shrink-0" />
                 <div>
                   <h4 className="font-bold text-[#00263E] uppercase tracking-wider text-sm mb-2">Arctic Operations</h4>
-                  <p className="text-gray-600">2121 Peger Rd<br/>Fairbanks, AK 99709</p>
+                  <p className="text-gray-600">{ak1}<br/>{ak2}</p>
                 </div>
               </div>
+              {phone && (
+                <div className="flex items-center gap-4">
+                  <Phone className="text-[#0097A9] shrink-0" />
+                  <p className="text-gray-600 font-medium">{phone}</p>
+                </div>
+              )}
               <div className="flex items-center gap-4">
                 <Mail className="text-[#0097A9] shrink-0" />
                 <p className="text-gray-600 font-medium">support@glacierpointengineering.online</p>

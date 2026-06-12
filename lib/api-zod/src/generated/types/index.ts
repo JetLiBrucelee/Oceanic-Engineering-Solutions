@@ -10,3 +10,6 @@ export * from "./contactInput";
 export * from "./contactResult";
 export * from "./errorResponse";
 export * from "./healthStatus";
+export * from "./siteSettings";
+export * from "./uploadUrlRequest";
+export * from "./uploadUrlResponse";

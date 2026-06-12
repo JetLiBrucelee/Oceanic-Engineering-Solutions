@@ -1,6 +1,10 @@
 import { Link } from "wouter";
+import { useSiteSettings } from "@/hooks/useSiteSettings";
 
 export function Footer() {
+  const { address_ny, address_ak, phone } = useSiteSettings();
+  const [ny1, ny2] = address_ny.split("\n");
+  const [ak1, ak2] = address_ak.split("\n");
   return (
     <footer className="bg-[#040E15] pt-20 pb-10 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
@@ -42,18 +46,19 @@ export function Footer() {
           <div>
             <h4 className="text-white font-bold uppercase tracking-wider text-sm mb-6">New York Hub</h4>
             <address className="text-gray-400 text-sm not-italic leading-relaxed">
-              2 Broadway<br/>
-              New York, NY 10004
+              {ny1}<br/>
+              {ny2}
             </address>
           </div>
 
           <div>
             <h4 className="text-white font-bold uppercase tracking-wider text-sm mb-6">Alaska Hub</h4>
-            <address className="text-gray-400 text-sm not-italic leading-relaxed mb-6">
-              2121 Peger Rd<br/>
-              Fairbanks, AK 99709
+            <address className="text-gray-400 text-sm not-italic leading-relaxed mb-4">
+              {ak1}<br/>
+              {ak2}
             </address>
             <div className="text-gray-400 text-sm space-y-2">
+              {phone && <p>Tel: {phone}</p>}
               <p>Email: support@glacierpointengineering.online</p>
             </div>
           </div>

@@ -1,6 +1,5 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
   description: API specification
@@ -12,6 +11,10 @@ tags:
     description: Health operations
   - name: contact
     description: Contact form operations
+  - name: settings
+    description: Site settings
+  - name: Storage
+    description: Object storage upload and serving endpoints.
 paths:
   /healthz:
     get:
@@ -53,6 +56,49 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
         "500":
           description: Failed to send email
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /settings:
+    get:
+      operationId: getSiteSettings
+      tags: [settings]
+      summary: Get public site settings
+      description: Returns editable site settings for public display
+      responses:
+        "200":
+          description: Site settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SiteSettings"
+  /storage/uploads/request-url:
+    post:
+      tags: [Storage]
+      operationId: requestUploadUrl
+      summary: Request a presigned URL for file upload
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UploadUrlRequest"
+      responses:
+        "200":
+          description: Presigned upload URL generated.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadUrlResponse"
+        "400":
+          description: Missing or invalid required fields.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Failed to generate upload URL.
           content:
             application/json:
               schema:
@@ -104,4 +150,45 @@ components:
         - error
       properties:
         error:
+          type: string
+    SiteSettings:
+      type: object
+      required:
+        - ceo_name
+        - address_ny
+        - address_ak
+        - phone
+      properties:
+        ceo_name:
+          type: string
+        ceo_image:
+          type: ["string", "null"]
+        address_ny:
+          type: string
+        address_ak:
+          type: string
+        phone:
+          type: string
+    UploadUrlRequest:
+      type: object
+      required:
+        - name
+        - size
+        - contentType
+      properties:
+        name:
+          type: string
+        size:
+          type: integer
+        contentType:
+          type: string
+    UploadUrlResponse:
+      type: object
+      required:
+        - uploadURL
+        - objectPath
+      properties:
+        uploadURL:
+          type: string
+        objectPath:
           type: string

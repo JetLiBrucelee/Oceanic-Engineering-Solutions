@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MapPin, Briefcase, Clock } from "lucide-react";
+import { useSiteSettings } from "@/hooks/useSiteSettings";
 
 const openRoles = [
   {
@@ -66,6 +67,7 @@ const culturePoints = [
 ];
 
 export default function CareersPage() {
+  const { ceo_name } = useSiteSettings();
   return (
     <main className="bg-white min-h-screen text-gray-900 font-sans">
       <Navbar />
@@ -112,7 +114,7 @@ export default function CareersPage() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#00263E]/50 to-transparent" />
               <div className="absolute bottom-8 left-8 right-8">
                 <p className="text-white font-serif text-2xl font-bold">"We hire engineers who want to solve problems nobody else can."</p>
-                <p className="text-[#0097A9] text-sm font-bold mt-2">Marcus J. Haverford, CEO</p>
+                <p className="text-[#0097A9] text-sm font-bold mt-2">{ceo_name}, CEO</p>
               </div>
             </div>
           </div>
